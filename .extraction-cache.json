@@ -56,5 +56,83 @@
         "entry": "v23.3.0: Preserve per-request authentication when fetching an event’s related object. This is a bug fix."
       }
     ]
+  },
+  "8bb27a16f70a627efec6a666224f3ab95fe719c35a0b9ad90d7a0ca17b07f6f1": {
+    "savedAt": "2026-12-18T12:56:14.005Z",
+    "changes": [
+      {
+        "version": "v23.4.0",
+        "entry": "23.4.0: `Charge.payment_method_details.pix.bank_transaction_id`, `PaymentAttemptRecord.payment_method_details.pix.bank_transaction_id`, and `PaymentRecord.payment_method_details.pix.bank_transaction_id` changed to be required.",
+        "fieldPath": "payment_method_details.pix.bank_transaction_id",
+        "resource": "charges",
+        "source": "  * Change `Charge.payment_method_details.pix.bank_transaction_id`, `PaymentAttemptRecord.payment_method_details.pix.bank_transaction_id`, and `PaymentRecord.payment_method_details.pix.bank_transaction_id` to be required"
+      },
+      {
+        "version": "v23.4.0",
+        "entry": "23.4.0: `PaymentIntent.next_action.pix_display_qr_code.data` changed to be required.",
+        "fieldPath": "next_action.pix_display_qr_code.data",
+        "resource": "paymentIntents",
+        "source": "  * Change `PaymentIntent.next_action.pix_display_qr_code.data` to be required",
+        "related": [
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.expires_at` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.hosted_instructions_url` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.image_url_png` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.image_url_svg` to be required"
+        ]
+      },
+      {
+        "version": "v23.4.0",
+        "entry": "23.4.0: `PaymentIntent.next_action.pix_display_qr_code.expires_at` changed to be required.",
+        "fieldPath": "next_action.pix_display_qr_code.expires_at",
+        "resource": "paymentIntents",
+        "source": "  * Change `PaymentIntent.next_action.pix_display_qr_code.expires_at` to be required",
+        "related": [
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.data` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.hosted_instructions_url` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.image_url_png` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.image_url_svg` to be required"
+        ]
+      },
+      {
+        "version": "v23.4.0",
+        "entry": "23.4.0: `PaymentIntent.next_action.pix_display_qr_code.hosted_instructions_url` changed to be required.",
+        "fieldPath": "next_action.pix_display_qr_code.hosted_instructions_url",
+        "resource": "paymentIntents",
+        "source": "  * Change `PaymentIntent.next_action.pix_display_qr_code.hosted_instructions_url` to be required",
+        "related": [
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.expires_at` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.image_url_png` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.data` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.image_url_svg` to be required"
+        ]
+      },
+      {
+        "version": "v23.4.0",
+        "entry": "23.4.0: `PaymentIntent.next_action.pix_display_qr_code.image_url_png` changed to be required.",
+        "fieldPath": "next_action.pix_display_qr_code.image_url_png",
+        "resource": "paymentIntents",
+        "source": "  * Change `PaymentIntent.next_action.pix_display_qr_code.image_url_png` to be required",
+        "related": [
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.hosted_instructions_url` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.image_url_svg` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.expires_at` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.data` to be required"
+        ]
+      },
+      {
+        "version": "v23.4.0",
+        "entry": "23.4.0: `PaymentIntent.next_action.pix_display_qr_code.image_url_svg` changed to be required.",
+        "fieldPath": "next_action.pix_display_qr_code.image_url_svg",
+        "resource": "paymentIntents",
+        "source": "  * Change `PaymentIntent.next_action.pix_display_qr_code.image_url_svg` to be required",
+        "related": [
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.image_url_png` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.hosted_instructions_url` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.expires_at` to be required",
+          "* Change `PaymentIntent.next_action.pix_display_qr_code.data` to be required"
+        ]
+      }
+    ],
+    "notPatched": []
   }
 }
