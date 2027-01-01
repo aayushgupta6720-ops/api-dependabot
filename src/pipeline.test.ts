@@ -340,3 +340,25 @@ test("a fix that fails in three runs is given up on, and stops holding its relea
   assert.deepEqual(later.changes[0].patches[1], { filePath: "b.js", status: "gave_up", attempts: 3 });
   assert.ok(!calls.generatePatch.includes("/repo/b.js"));
 });
+
+test("a fix GitHub's rate limit keeps blocking is never given up on, and opens once the limit lifts", async () => {
+  const { deps, calls } = fakes();
+  const openFixPr = deps.openFixPr;
+  const limited = Object.assign(new Error("You have exceeded a secondary rate limit."), { status: 403 });
+  deps.openFixPr = async () => { throw limited; };
+  const failures: string[] = [];
+  deps.failedAttempts = (branch) => failures.filter((b) => b === branch).length;
+  deps.recordFailure = (branch) => failures.push(branch);
+
+  for (let run = 0; run < 4; run++) {
+    const { changes, markedSeen } = await processReleases({ changes: [change], latestTag: "v18.0.0" }, deps, opts);
+    assert.deepEqual(changes[0].patches.map((p) => p.status), ["error", "error"]);
+    assert.equal(markedSeen, false);
+  }
+  assert.deepEqual(failures, []);
+
+  deps.openFixPr = openFixPr;
+  const after = await processReleases({ changes: [change], latestTag: "v18.0.0" }, deps, opts);
+  assert.deepEqual(after.changes[0].patches.map((p) => p.status), ["pr_opened", "pr_opened"]);
+  assert.deepEqual(calls.markedSeen, ["v18.0.0"]);
+});

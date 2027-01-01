@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { changeTarget, REVIEW_MARKER, type DetectedChange } from "./changes.js";
 import type { PatchResult } from "./llmClient.js";
+import { isOutage } from "./outage.js";
 import { patchProblem } from "./patchCheck.js";
 import type { ChangeLogEntry } from "./runLog.js";
 import type { UsageMatch } from "./scanner.js";
@@ -34,6 +35,9 @@ export interface PipelineDeps {
 // A fix that fails in this many runs is given up on: logged as gave_up,
 // and no longer keeping its releases unseen. Before, a patch the checks always
 // rejected held every later release back and spent requests on it every day.
+// Only failures of the fix itself count, not GitHub or Gemini being rate
+// limited or down (outage.ts): three such runs used to drop a good fix for
+// good, and mark its releases seen.
 export const MAX_FILE_ATTEMPTS = 3;
 
 /**
@@ -298,6 +302,10 @@ export async function processChange(
       } catch (err) {
         const message = (err as Error).message;
         console.error(`Failed to patch ${usage.filePath}: ${message}`);
+        if (isOutage(err)) {
+          changeLog.patches.push({ filePath: relativePath, status: "error", error: message });
+          continue;
+        }
         const attempts = deps.recordFailure?.(branch) ?? 1;
         const gaveUp = attempts >= MAX_FILE_ATTEMPTS;
         if (gaveUp) console.error(`That's ${attempts} failed runs for ${relativePath}: giving up on it.`);
@@ -317,7 +325,7 @@ export async function processChange(
  * Handle every change from a batch of new releases, then mark the releases
  * as seen, but only if nothing failed. After a failure they stay unseen, so
  * the next run retries them; files that already got a PR are skipped then,
- * and a fix that has failed MAX_FILE_ATTEMPTS runs no longer counts as a failure.
+ * and a fix that has itself failed MAX_FILE_ATTEMPTS runs no longer counts as a failure.
  */
 export async function processReleases(
   releases: { changes: DetectedChange[]; latestTag: string | null; notesProblems?: string[] },

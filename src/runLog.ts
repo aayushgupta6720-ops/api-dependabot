@@ -7,7 +7,7 @@ export interface PatchLogEntry {
   // pr_exists: a fix PR for this change and file came from an earlier run (a retry skipped it)
   // gave_up: it failed in MAX_FILE_ATTEMPTS runs (pipeline.ts), so it no longer holds the releases unseen
   status: "pr_opened" | "pr_exists" | "no_change_needed" | "error" | "gave_up";
-  attempts?: number; // for error and gave_up: the failed runs so far, this one included
+  attempts?: number; // for error and gave_up: the failed runs so far, this one included. Not set when GitHub or Gemini was down (outage.ts)
   prUrl?: string;
   explanation?: string;
   typeErrors?: string[]; // what the patch adds against the SDK's types; its PR says Needs review

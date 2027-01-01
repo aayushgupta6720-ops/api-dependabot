@@ -1,5 +1,6 @@
 import { changeTarget, REVIEW_MARKER, type DetectedChange } from "./changes.js";
 import { config } from "./config.js";
+import { ServiceError } from "./outage.js";
 import { numberNotes, relatedLines, splitNotes, type NotesItem } from "./releaseNotes.js";
 
 export type { DetectedChange } from "./changes.js";
@@ -52,7 +53,7 @@ async function callGemini(prompt: string, generationConfig?: Record<string, unkn
     }
 
     if (!res.ok) {
-      throw new Error(`Gemini API error: ${res.status} ${await res.text()}`);
+      throw new ServiceError(`Gemini API error: ${res.status} ${await res.text()}`, res.status);
     }
 
     const data = await res.json();

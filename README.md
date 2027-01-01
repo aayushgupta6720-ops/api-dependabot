@@ -167,7 +167,9 @@ retries them, up to a point: a fix that has failed in three runs is logged
 as `gave_up` (and shown on the dashboard) and stops holding its releases
 back, since a patch the checks always reject would otherwise block every
 later release and spend requests on it daily (`MAX_FILE_ATTEMPTS`, counted in
-`.patch-attempts.json`). A retry doesn't pay for reading the notes again
+`.patch-attempts.json`). Only failures of the fix itself count: a run where
+GitHub or Gemini was rate limited, erroring or unreachable (`src/outage.ts`)
+is retried for as long as it takes. A retry doesn't pay for reading the notes again
 either: each release's reading is cached in `.extraction-cache.json`, keyed
 on the release, its notes, the model and `EXTRACTION_VERSION`, and only a
 reading with no problems is kept. A test pins the extraction request's hash,
